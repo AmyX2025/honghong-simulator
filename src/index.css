@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF6EC;
+  --color-cream-dark: #F5EDE0;
+  --color-paper: #FAF3E8;
+  --color-terracotta: #C4553A;
+  --color-terracotta-light: #D4715A;
+  --color-terracotta-dark: #A3442E;
+  --color-coral: #E8947A;
+  --color-coral-light: #F2B5A0;
+  --color-brown: #5C3D2E;
+  --color-brown-light: #8B6E5A;
+  --color-brown-muted: #A08878;
+  --color-sage: #7BA387;
+  --color-sage-light: #B5D4BC;
+  --color-sage-dark: #5B8268;
+  --color-blush: #E8C4B8;
+  --color-blush-light: #F5DED6;
+  --color-lavender: #B5A3C7;
+  --color-lavender-light: #DDD4E8;
+  --color-sky-soft: #B8D4E3;
+  --color-sky-light: #D6E8F0;
+  --color-danger: #C4553A;
+  --color-success: #5B8268;
+  --color-warning: #D4A03C;
+  --font-family-display: 'ZCOOL KuaiLe', cursive;
+  --font-family-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background: var(--color-cream);
+  min-height: 100vh;
+  color: var(--color-brown);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper texture via repeating gradient */
+.paper-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 196, 184, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(181, 163, 199, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(232, 148, 122, 0.1) 0%, transparent 40%),
+    var(--color-cream);
+}
+
+.paper-card {
+  background: var(--color-paper);
+  border: 1.5px solid rgba(92, 61, 46, 0.08);
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-blush); border-radius: 2px; }
+
+/* --- Animations --- */
+
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-in {
+  animation: stagger-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger-in-1 { animation-delay: 0.05s; }
+.stagger-in-2 { animation-delay: 0.12s; }
+.stagger-in-3 { animation-delay: 0.2s; }
+.stagger-in-4 { animation-delay: 0.28s; }
+.stagger-in-5 { animation-delay: 0.36s; }
+
+@keyframes slide-up-chat {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chat-enter { animation: slide-up-chat 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes mood-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.mood-pulse { animation: mood-pulse 2.5s ease-in-out infinite; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-4px); }
+}
+.typing-dot-new {
+  animation: typing-bounce 1.2s infinite ease-in-out both;
+}
+.typing-dot-new:nth-child(1) { animation-delay: 0s; }
+.typing-dot-new:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot-new:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes score-pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  60% { transform: scale(1.05) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.score-pop { animation: score-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.gentle-float { animation: gentle-float 4s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fade-up-delay-1 { animation-delay: 0.15s; }
+.fade-up-delay-2 { animation-delay: 0.3s; }
+.fade-up-delay-3 { animation-delay: 0.45s; }
+.fade-up-delay-4 { animation-delay: 0.6s; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-loading {
+  background: linear-gradient(90deg, var(--color-cream-dark) 25%, var(--color-cream) 50%, var(--color-cream-dark) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Option card entrance */
+@keyframes option-slide-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.option-card {
+  animation: option-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Score change float animation */
+@keyframes score-float-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-24px); }
+}
+.score-change-float {
+  animation: score-float-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
